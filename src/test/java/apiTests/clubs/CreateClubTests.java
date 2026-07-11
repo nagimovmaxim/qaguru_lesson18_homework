@@ -6,24 +6,22 @@ import apiClients.users.UsersRegisterPostApiClient;
 import apiTests.TestBase;
 import jdk.jfr.Description;
 import models.auth.token.post.AuthTokenPostRequestModel;
+import models.clubs.ClubsBaseModel;
 import models.clubs.post.*;
 import models.users.register.post.UsersRegisterPostRequestModel;
 import models.users.register.post.UsersRegisterPostResponseSuccessModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import testData.TestDataBase;
-import testData.clubs.ClubsPostTestData;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static testData.clubs.ClubsPostTestData.*;
 
 public class CreateClubTests extends TestBase {
-    ClubsPostTestData clubsPostTestData;
 
     @BeforeEach
     public void prepareTestData() {
         testDataBase = new TestDataBase();
-        clubsPostTestData = new ClubsPostTestData();
     }
 
     @Test
@@ -36,11 +34,11 @@ public class CreateClubTests extends TestBase {
         String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
 
         ClubsPostRequestModel createClubReq = new ClubsPostRequestModel(
-                clubsPostTestData.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
-        ClubsPostResponseSuccessModel createClubResp = ClubsPostApiClient.mainReq(createClubReq, accessToken);
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
+        ClubsBaseModel createClubResp = ClubsPostApiClient.mainReq(createClubReq, accessToken);
 
         assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
-        assertThat(createClubResp.bookTitle()).isEqualTo(clubsPostTestData.bookTitle);
+        assertThat(createClubResp.bookTitle()).isEqualTo(testDataBase.bookTitle);
         assertThat(createClubResp.bookAuthors()).isEqualTo(BOOK_AUTHORS);
         assertThat(createClubResp.publicationYear()).isEqualTo(PUBLICATION_YEAR);
         assertThat(createClubResp.description()).isEqualTo(DESCRIPTION);
@@ -57,16 +55,16 @@ public class CreateClubTests extends TestBase {
         String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
 
         ClubsPostRequestModel firstCreateClubReq = new ClubsPostRequestModel(
-                clubsPostTestData.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
-        ClubsPostResponseSuccessModel firstCreateClubResp = ClubsPostApiClient.mainReq(firstCreateClubReq, accessToken);
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
+        ClubsBaseModel firstCreateClubResp = ClubsPostApiClient.mainReq(firstCreateClubReq, accessToken);
 
         ClubsPostRequestModel secondCreateClubReq = new ClubsPostRequestModel(
-                clubsPostTestData.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
         ClubsPostResponseBookTitleErrorModel secondCreateClubResp = ClubsPostApiClient.wrongBookTitle(secondCreateClubReq, accessToken);
         String actualError = secondCreateClubResp.bookTitle().get(0);
 
         assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
-        assertThat(firstCreateClubResp.bookTitle()).isEqualTo(clubsPostTestData.bookTitle);
+        assertThat(firstCreateClubResp.bookTitle()).isEqualTo(testDataBase.bookTitle);
         assertThat(firstCreateClubResp.bookAuthors()).isEqualTo(BOOK_AUTHORS);
         assertThat(firstCreateClubResp.publicationYear()).isEqualTo(PUBLICATION_YEAR);
         assertThat(firstCreateClubResp.description()).isEqualTo(DESCRIPTION);
@@ -85,7 +83,7 @@ public class CreateClubTests extends TestBase {
         String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
 
         ClubsPostRequestModel createClubReq = new ClubsPostRequestModel(
-                clubsPostTestData.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, BAD_TELEGRAM_CHAT_LINK);
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, BAD_TELEGRAM_CHAT_LINK);
         ClubsPostResponseTgLinkErrorModel createClubResp = ClubsPostApiClient.wrongTgLink(createClubReq, accessToken);
         String actualError = createClubResp.telegramChatLink().get(0);
 
@@ -102,7 +100,7 @@ public class CreateClubTests extends TestBase {
         AuthTokenPostRequestModel loginReq = new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd);
         String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
 
-        ClubsPostRequestBookTitleOnlyModel createClubReq = new ClubsPostRequestBookTitleOnlyModel(clubsPostTestData.bookTitle);
+        ClubsPostRequestBookTitleOnlyModel createClubReq = new ClubsPostRequestBookTitleOnlyModel(testDataBase.bookTitle);
         ClubsPostResponseBookTitleOnlyErrorModel createClubResp = ClubsPostApiClient.reqWithBookTitleOnly(createClubReq, accessToken);
         String actualErrorBookAuthors = createClubResp.bookAuthors().get(0);
         String actualErrorPublicationYear = createClubResp.publicationYear().get(0);
@@ -123,7 +121,7 @@ public class CreateClubTests extends TestBase {
         UsersRegisterPostResponseSuccessModel registrationResp = UsersRegisterPostApiClient.mainReq(registrationReq);
 
         ClubsPostRequestModel createClubReq = new ClubsPostRequestModel(
-                clubsPostTestData.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
         ClubsPostResponseNoAuthErrorModel createClubResp = ClubsPostApiClient.reqWithoutAuth(createClubReq);
         String actualError = createClubResp.detail();
 

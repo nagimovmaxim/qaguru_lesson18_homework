@@ -22,6 +22,7 @@ public class UsersMePatchApiClient {
                 .extract()
                 .as(UsersMePatchResponseSuccessModel.class);
     }
+
     @Step("Execute request for editing user data with wrong email")
     public static UsersMePatchResponseEmailErrorModel wrongEmail(UsersMePatchRequestModel body, String accessToken) {
         return given(usersMePatchRequestSpec)
@@ -34,6 +35,7 @@ public class UsersMePatchApiClient {
                 .extract()
                 .as(UsersMePatchResponseEmailErrorModel.class);
     }
+
     @Step("Execute request for editing user data with wrong token")
     public static UsersMePatchResponseTokenErrorModel wrongToken(UsersMePatchRequestModel body, String accessToken) {
         return given(usersMePatchRequestSpec)

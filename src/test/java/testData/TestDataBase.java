@@ -5,6 +5,8 @@ public class TestDataBase {
     public String usrChanged;
     public String usrSurroundedBySpaces;
     public String pwd;
+    public String bookTitle;
+    public String bookTitleChanged;
 
     public static final String IP_REGEXP =
             "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}"
@@ -18,5 +20,8 @@ public class TestDataBase {
         this.usrChanged = usr + "_changed";
         this.usrSurroundedBySpaces = "  " + usr + "  ";
         this.pwd = "pwd_" + System.currentTimeMillis();
+        this.bookTitle = "bookTitle_" + System.currentTimeMillis();
+        this.bookTitleChanged = bookTitle + "_changed";
+
     }
 }

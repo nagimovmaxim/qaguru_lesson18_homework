@@ -17,6 +17,7 @@ public class AuthLogoutPostApiClient {
                 .then()
                 .spec(authLogoutPostResponseSuccessSpec);
     }
+
     @Step("Execute request for logout user with wrong token")
     public static AuthLogoutPostResponseErrorModel wrongToken(AuthLogoutPostRequestModel body) {
         return given(authLogoutPostRequestSpec)

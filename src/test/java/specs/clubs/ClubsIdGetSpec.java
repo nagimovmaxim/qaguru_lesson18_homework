@@ -28,4 +28,12 @@ public class ClubsIdGetSpec {
             .expectBody("reviews", notNullValue())
             .expectBody("created", notNullValue())
             .build();
+
+    public static ResponseSpecification clubsIdGetResponseClubIdErrorSpec = new ResponseSpecBuilder()
+            .log(ALL)
+            .expectStatusCode(404)
+            .expectBody(matchesJsonSchemaInClasspath(
+                    "schemas/clubs/clubsBaseResponseError_schema.json"))
+            .expectBody("detail", notNullValue())
+            .build();
 }

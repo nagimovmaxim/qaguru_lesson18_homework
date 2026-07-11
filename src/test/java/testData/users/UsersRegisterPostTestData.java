@@ -8,11 +8,11 @@ public class UsersRegisterPostTestData {
     public static final String LONG_UNAME_ERROR =
             "Ensure this field has no more than 150 characters.";
     public static final String LONG_UNAME =
-            "U" .repeat(151);
+            "U".repeat(151);
     public static final String LONG_PWD_ERROR =
             "Ensure this field has no more than 128 characters.";
     public static final String LONG_PWD =
-            "U" .repeat(129);
+            "U".repeat(129);
     public static final String BAD_UNAME_ERROR =
             "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters.";
     public static final String BAD_UNAME_SYMBOLS =

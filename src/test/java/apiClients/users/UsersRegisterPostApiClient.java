@@ -21,6 +21,7 @@ public class UsersRegisterPostApiClient {
                 .extract()
                 .as(UsersRegisterPostResponseSuccessModel.class);
     }
+
     @Step("Execute registration request with wrong username")
     public static UsersRegisterPostResponseUnameErrorModel wrongUname(UsersRegisterPostRequestModel body) {
         return given(usersRegisterPostRequestSpec)
@@ -32,6 +33,7 @@ public class UsersRegisterPostApiClient {
                 .extract()
                 .as(UsersRegisterPostResponseUnameErrorModel.class);
     }
+
     @Step("Execute registration request with wrong password")
     public static UsersRegisterPostResponsePwdErrorModel wrongPwd(UsersRegisterPostRequestModel body) {
         return given(usersRegisterPostRequestSpec)

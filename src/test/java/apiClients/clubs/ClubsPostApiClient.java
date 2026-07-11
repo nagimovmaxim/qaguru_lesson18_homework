@@ -1,6 +1,7 @@
 package apiClients.clubs;
 
 import io.qameta.allure.Step;
+import models.clubs.ClubsBaseModel;
 import models.clubs.post.*;
 
 import static io.restassured.RestAssured.given;
@@ -8,7 +9,7 @@ import static specs.clubs.ClubsPostSpec.*;
 
 public class ClubsPostApiClient {
     @Step("Execute successful request for create a book club with valid data")
-    public static ClubsPostResponseSuccessModel mainReq(ClubsPostRequestModel body, String accessToken) {
+    public static ClubsBaseModel mainReq(ClubsPostRequestModel body, String accessToken) {
         return given(clubsPostRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -17,7 +18,7 @@ public class ClubsPostApiClient {
                 .then()
                 .spec(clubsPostResponseSuccessSpec)
                 .extract()
-                .as(ClubsPostResponseSuccessModel.class);
+                .as(ClubsBaseModel.class);
     }
 
     @Step("Execute request for check on error via create a book club with the same book title")
