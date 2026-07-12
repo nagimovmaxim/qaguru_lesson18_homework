@@ -9,7 +9,7 @@ import static specs.clubs.ClubsPostSpec.*;
 
 public class ClubsPostApiClient {
     @Step("Execute successful request for create a book club with valid data")
-    public static ClubsBaseModel mainReq(ClubsPostRequestModel body, String accessToken) {
+    public ClubsBaseModel mainReq(ClubsPostRequestModel body, String accessToken) {
         return given(clubsPostRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -22,7 +22,7 @@ public class ClubsPostApiClient {
     }
 
     @Step("Execute request for check on error via create a book club with the same book title")
-    public static ClubsPostResponseBookTitleErrorModel wrongBookTitle(ClubsPostRequestModel body, String accessToken) {
+    public ClubsPostResponseBookTitleErrorModel wrongBookTitle(ClubsPostRequestModel body, String accessToken) {
         return given(clubsPostRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -35,7 +35,7 @@ public class ClubsPostApiClient {
     }
 
     @Step("Execute request for check on error via create a book club with wrong telegram link")
-    public static ClubsPostResponseTgLinkErrorModel wrongTgLink(ClubsPostRequestModel body, String accessToken) {
+    public ClubsPostResponseTgLinkErrorModel wrongTgLink(ClubsPostRequestModel body, String accessToken) {
         return given(clubsPostRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -48,7 +48,7 @@ public class ClubsPostApiClient {
     }
 
     @Step("Execute request for check on error error via create a book club without required fields")
-    public static ClubsPostResponseBookTitleOnlyErrorModel reqWithBookTitleOnly(ClubsPostRequestBookTitleOnlyModel body, String accessToken) {
+    public ClubsPostResponseBookTitleOnlyErrorModel reqWithBookTitleOnly(ClubsPostRequestBookTitleOnlyModel body, String accessToken) {
         return given(clubsPostRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -61,7 +61,7 @@ public class ClubsPostApiClient {
     }
 
     @Step("Execute request for check on error via create a book club without authorization")
-    public static ClubsPostResponseNoAuthErrorModel reqWithoutAuth(ClubsPostRequestModel body) {
+    public ClubsPostResponseNoAuthErrorModel reqWithoutAuth(ClubsPostRequestModel body) {
         return given(clubsPostRequestSpec)
                 .body(body)
                 .when()

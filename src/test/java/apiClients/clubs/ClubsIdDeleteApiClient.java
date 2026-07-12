@@ -8,7 +8,7 @@ import static specs.clubs.ClubsIdDeleteSpec.*;
 
 public class ClubsIdDeleteApiClient {
     @Step("Execute successful request for deleting a book club with valid identifier")
-    public static Integer mainReq(Integer clubId, String accessToken) {
+    public Integer mainReq(Integer clubId, String accessToken) {
         return given(clubsIdDeleteRequestSpec)
                 .auth().oauth2(accessToken)
                 .when()
@@ -20,7 +20,7 @@ public class ClubsIdDeleteApiClient {
     }
 
     @Step("Execute request for check on error via delete a book club with wrong club identifier")
-    public static ClubsBaseErrorModel wrongClubId(Integer clubId, String accessToken) {
+    public ClubsBaseErrorModel wrongClubId(Integer clubId, String accessToken) {
         return given(clubsIdDeleteRequestSpec)
                 .auth().oauth2(accessToken)
                 .when()
@@ -32,7 +32,7 @@ public class ClubsIdDeleteApiClient {
     }
 
     @Step("Execute request for check on error via delete a book club with of another user")
-    public static ClubsBaseErrorModel permissionError(Integer clubId, String accessToken) {
+    public ClubsBaseErrorModel permissionError(Integer clubId, String accessToken) {
         return given(clubsIdDeleteRequestSpec)
                 .auth().oauth2(accessToken)
                 .when()
@@ -44,7 +44,7 @@ public class ClubsIdDeleteApiClient {
     }
 
     @Step("Execute request for check on error via delete a book club without authorization")
-    public static ClubsBaseErrorModel reqWithoutAuth(Integer clubId) {
+    public ClubsBaseErrorModel reqWithoutAuth(Integer clubId) {
         return given(clubsIdDeleteRequestSpec)
                 .when()
                 .delete("/clubs/" + clubId + "/")

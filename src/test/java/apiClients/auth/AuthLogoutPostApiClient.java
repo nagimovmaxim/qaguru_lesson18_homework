@@ -9,7 +9,7 @@ import static specs.auth.AuthLogoutPostSpec.*;
 
 public class AuthLogoutPostApiClient {
     @Step("Execute successful request for logout user with good token")
-    public static void mainReq(AuthLogoutPostRequestModel body) {
+    public void mainReq(AuthLogoutPostRequestModel body) {
         given(authLogoutPostRequestSpec)
                 .body(body)
                 .when()
@@ -19,7 +19,7 @@ public class AuthLogoutPostApiClient {
     }
 
     @Step("Execute request for logout user with wrong token")
-    public static AuthLogoutPostResponseErrorModel wrongToken(AuthLogoutPostRequestModel body) {
+    public AuthLogoutPostResponseErrorModel wrongToken(AuthLogoutPostRequestModel body) {
         return given(authLogoutPostRequestSpec)
                 .body(body)
                 .when()

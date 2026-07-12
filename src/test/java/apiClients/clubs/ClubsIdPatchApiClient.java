@@ -11,7 +11,7 @@ import static specs.clubs.ClubsIdPatchSpec.*;
 
 public class ClubsIdPatchApiClient {
     @Step("Execute successful request for edit a book club with valid data by valid identifier")
-    public static ClubsBaseModel mainReq(Integer clubId, ClubsIdPatchRequestModel body, String accessToken) {
+    public ClubsBaseModel mainReq(Integer clubId, ClubsIdPatchRequestModel body, String accessToken) {
         return given(clubsIdPatchRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -24,7 +24,7 @@ public class ClubsIdPatchApiClient {
     }
 
     @Step("Execute successful request for edit a book club with title book only by valid identifier")
-    public static ClubsBaseModel goodReqWithTitleBookOnly(Integer clubId, ClubsIdPatchRequestBookTitleOnlydModel body, String accessToken) {
+    public ClubsBaseModel goodReqWithTitleBookOnly(Integer clubId, ClubsIdPatchRequestBookTitleOnlydModel body, String accessToken) {
         return given(clubsIdPatchRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -37,7 +37,7 @@ public class ClubsIdPatchApiClient {
     }
 
     @Step("Execute bad request for edit a book club with valid data by wrong identifier")
-    public static ClubsBaseErrorModel wrongClubId(Integer clubId, ClubsIdPatchRequestModel body, String accessToken) {
+    public ClubsBaseErrorModel wrongClubId(Integer clubId, ClubsIdPatchRequestModel body, String accessToken) {
         return given(clubsIdPatchRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -50,7 +50,7 @@ public class ClubsIdPatchApiClient {
     }
 
     @Step("Execute bad request for edit a book club with valid data by wrong identifier")
-    public static ClubsBaseErrorModel wrongNoAuthReq(Integer clubId, ClubsIdPatchRequestModel body) {
+    public ClubsBaseErrorModel wrongNoAuthReq(Integer clubId, ClubsIdPatchRequestModel body) {
         return given(clubsIdPatchRequestSpec)
                 .body(body)
                 .when()

@@ -11,7 +11,7 @@ import static specs.users.UsersMePatchSpec.*;
 
 public class UsersMePatchApiClient {
     @Step("Execute successful request for editing user data")
-    public static UsersMePatchResponseSuccessModel mainReq(UsersMePatchRequestModel body, String accessToken) {
+    public UsersMePatchResponseSuccessModel mainReq(UsersMePatchRequestModel body, String accessToken) {
         return given(usersMePatchRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -24,7 +24,7 @@ public class UsersMePatchApiClient {
     }
 
     @Step("Execute request for editing user data with wrong email")
-    public static UsersMePatchResponseEmailErrorModel wrongEmail(UsersMePatchRequestModel body, String accessToken) {
+    public UsersMePatchResponseEmailErrorModel wrongEmail(UsersMePatchRequestModel body, String accessToken) {
         return given(usersMePatchRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)
@@ -37,7 +37,7 @@ public class UsersMePatchApiClient {
     }
 
     @Step("Execute request for editing user data with wrong token")
-    public static UsersMePatchResponseTokenErrorModel wrongToken(UsersMePatchRequestModel body, String accessToken) {
+    public UsersMePatchResponseTokenErrorModel wrongToken(UsersMePatchRequestModel body, String accessToken) {
         return given(usersMePatchRequestSpec)
                 .body(body)
                 .auth().oauth2(accessToken)

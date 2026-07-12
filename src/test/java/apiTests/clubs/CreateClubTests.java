@@ -1,8 +1,5 @@
 package apiTests.clubs;
 
-import apiClients.auth.AuthTokenPostApiClient;
-import apiClients.clubs.ClubsPostApiClient;
-import apiClients.users.UsersRegisterPostApiClient;
 import apiTests.TestBase;
 import jdk.jfr.Description;
 import models.auth.token.post.AuthTokenPostRequestModel;
@@ -14,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import testData.TestDataBase;
 
+import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static testData.clubs.ClubsPostTestData.*;
 
@@ -27,105 +25,114 @@ public class CreateClubTests extends TestBase {
     @Test
     @Description("Positive: successful create a book club with valid data")
     public void successfulCreateClubWithValidData() {
-        UsersRegisterPostRequestModel registrationReq = new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        UsersRegisterPostResponseSuccessModel registrationResp = UsersRegisterPostApiClient.mainReq(registrationReq);
+        UsersRegisterPostResponseSuccessModel registrationResp
+                = apiClient.regUser.mainReq(new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        AuthTokenPostRequestModel loginReq = new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
+        String accessToken
+                = apiClient.login.receiveAccessToken(new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        ClubsPostRequestModel createClubReq = new ClubsPostRequestModel(
-                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
-        ClubsBaseModel createClubResp = ClubsPostApiClient.mainReq(createClubReq, accessToken);
+        ClubsBaseModel createClubResp = apiClient.addClub.mainReq(new ClubsPostRequestModel(
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK), accessToken);
 
-        assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
-        assertThat(createClubResp.bookTitle()).isEqualTo(testDataBase.bookTitle);
-        assertThat(createClubResp.bookAuthors()).isEqualTo(BOOK_AUTHORS);
-        assertThat(createClubResp.publicationYear()).isEqualTo(PUBLICATION_YEAR);
-        assertThat(createClubResp.description()).isEqualTo(DESCRIPTION);
-        assertThat(createClubResp.telegramChatLink()).matches(TELEGRAM_CHAT_LINK);
+        step("Assertions", () -> {
+            assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
+            assertThat(createClubResp.bookTitle()).isEqualTo(testDataBase.bookTitle);
+            assertThat(createClubResp.bookAuthors()).isEqualTo(BOOK_AUTHORS);
+            assertThat(createClubResp.publicationYear()).isEqualTo(PUBLICATION_YEAR);
+            assertThat(createClubResp.description()).isEqualTo(DESCRIPTION);
+            assertThat(createClubResp.telegramChatLink()).matches(TELEGRAM_CHAT_LINK);
+        });
     }
 
     @Test
     @Description("Negative: check on error via create a book club with the same book title")
     public void badCreationClubWithSameBookTitle() {
-        UsersRegisterPostRequestModel registrationReq = new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        UsersRegisterPostResponseSuccessModel registrationResp = UsersRegisterPostApiClient.mainReq(registrationReq);
+        UsersRegisterPostResponseSuccessModel registrationResp
+                = apiClient.regUser.mainReq(new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        AuthTokenPostRequestModel loginReq = new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
+        String accessToken
+                = apiClient.login.receiveAccessToken(new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        ClubsPostRequestModel firstCreateClubReq = new ClubsPostRequestModel(
-                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
-        ClubsBaseModel firstCreateClubResp = ClubsPostApiClient.mainReq(firstCreateClubReq, accessToken);
+        ClubsBaseModel firstCreateClubResp = apiClient.addClub.mainReq(new ClubsPostRequestModel(
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK), accessToken);
 
-        ClubsPostRequestModel secondCreateClubReq = new ClubsPostRequestModel(
-                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
-        ClubsPostResponseBookTitleErrorModel secondCreateClubResp = ClubsPostApiClient.wrongBookTitle(secondCreateClubReq, accessToken);
+        ClubsPostResponseBookTitleErrorModel secondCreateClubResp = apiClient.addClub.wrongBookTitle(new ClubsPostRequestModel(
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK), accessToken);
+
         String actualError = secondCreateClubResp.bookTitle().get(0);
 
-        assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
-        assertThat(firstCreateClubResp.bookTitle()).isEqualTo(testDataBase.bookTitle);
-        assertThat(firstCreateClubResp.bookAuthors()).isEqualTo(BOOK_AUTHORS);
-        assertThat(firstCreateClubResp.publicationYear()).isEqualTo(PUBLICATION_YEAR);
-        assertThat(firstCreateClubResp.description()).isEqualTo(DESCRIPTION);
-        assertThat(firstCreateClubResp.telegramChatLink()).matches(TELEGRAM_CHAT_LINK);
-        assertThat(actualError).isEqualTo(SAME_BOOK_TITLE_ERROR);
+        step("Assertions", () -> {
+            assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
+            assertThat(firstCreateClubResp.bookTitle()).isEqualTo(testDataBase.bookTitle);
+            assertThat(firstCreateClubResp.bookAuthors()).isEqualTo(BOOK_AUTHORS);
+            assertThat(firstCreateClubResp.publicationYear()).isEqualTo(PUBLICATION_YEAR);
+            assertThat(firstCreateClubResp.description()).isEqualTo(DESCRIPTION);
+            assertThat(firstCreateClubResp.telegramChatLink()).matches(TELEGRAM_CHAT_LINK);
+            assertThat(actualError).isEqualTo(SAME_BOOK_TITLE_ERROR);
+        });
     }
 
 
     @Test
     @Description("Negative: check on error via create a book club with wrong telegram link")
     public void badCreationClubWithWrongTgLink() {
-        UsersRegisterPostRequestModel registrationReq = new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        UsersRegisterPostResponseSuccessModel registrationResp = UsersRegisterPostApiClient.mainReq(registrationReq);
+        UsersRegisterPostResponseSuccessModel registrationResp
+                = apiClient.regUser.mainReq(new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        AuthTokenPostRequestModel loginReq = new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
+        String accessToken
+                = apiClient.login.receiveAccessToken(new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        ClubsPostRequestModel createClubReq = new ClubsPostRequestModel(
-                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, BAD_TELEGRAM_CHAT_LINK);
-        ClubsPostResponseTgLinkErrorModel createClubResp = ClubsPostApiClient.wrongTgLink(createClubReq, accessToken);
+        ClubsPostResponseTgLinkErrorModel createClubResp = apiClient.addClub.wrongTgLink(new ClubsPostRequestModel(
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, BAD_TELEGRAM_CHAT_LINK), accessToken);
+
         String actualError = createClubResp.telegramChatLink().get(0);
 
-        assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
-        assertThat(actualError).isEqualTo(BAD_TELEGRAM_CHAT_LINK_ERROR);
+        step("Assertions", () -> {
+            assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
+            assertThat(actualError).isEqualTo(BAD_TELEGRAM_CHAT_LINK_ERROR);
+        });
     }
 
     @Test
     @Description("Negative: check on error via create a book club without required fields")
     public void badCreationClubWithoutRequiredFields() {
-        UsersRegisterPostRequestModel registrationReq = new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        UsersRegisterPostResponseSuccessModel registrationResp = UsersRegisterPostApiClient.mainReq(registrationReq);
+        UsersRegisterPostResponseSuccessModel registrationResp
+                = apiClient.regUser.mainReq(new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        AuthTokenPostRequestModel loginReq = new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        String accessToken = AuthTokenPostApiClient.receiveAccessToken(loginReq);
+        String accessToken
+                = apiClient.login.receiveAccessToken(new AuthTokenPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        ClubsPostRequestBookTitleOnlyModel createClubReq = new ClubsPostRequestBookTitleOnlyModel(testDataBase.bookTitle);
-        ClubsPostResponseBookTitleOnlyErrorModel createClubResp = ClubsPostApiClient.reqWithBookTitleOnly(createClubReq, accessToken);
+        ClubsPostResponseBookTitleOnlyErrorModel createClubResp
+                = apiClient.addClub.reqWithBookTitleOnly(new ClubsPostRequestBookTitleOnlyModel(testDataBase.bookTitle), accessToken);
+
         String actualErrorBookAuthors = createClubResp.bookAuthors().get(0);
         String actualErrorPublicationYear = createClubResp.publicationYear().get(0);
         String actualErrorDescription = createClubResp.description().get(0);
         String actualErrorTelegramChatLink = createClubResp.telegramChatLink().get(0);
 
-        assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
-        assertThat(actualErrorBookAuthors).isEqualTo(NEED_FIELD_ERROR);
-        assertThat(actualErrorPublicationYear).isEqualTo(NEED_FIELD_ERROR);
-        assertThat(actualErrorDescription).isEqualTo(NEED_FIELD_ERROR);
-        assertThat(actualErrorTelegramChatLink).isEqualTo(NEED_FIELD_ERROR);
+        step("Assertions", () -> {
+            assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
+            assertThat(actualErrorBookAuthors).isEqualTo(NEED_FIELD_ERROR);
+            assertThat(actualErrorPublicationYear).isEqualTo(NEED_FIELD_ERROR);
+            assertThat(actualErrorDescription).isEqualTo(NEED_FIELD_ERROR);
+            assertThat(actualErrorTelegramChatLink).isEqualTo(NEED_FIELD_ERROR);
+        });
     }
 
     @Test
     @Description("Negative: check on error via create a book club without authorization")
     public void badCreationClubWithoutAuth() {
-        UsersRegisterPostRequestModel registrationReq = new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd);
-        UsersRegisterPostResponseSuccessModel registrationResp = UsersRegisterPostApiClient.mainReq(registrationReq);
+        UsersRegisterPostResponseSuccessModel registrationResp
+                = apiClient.regUser.mainReq(new UsersRegisterPostRequestModel(testDataBase.usr, testDataBase.pwd));
 
-        ClubsPostRequestModel createClubReq = new ClubsPostRequestModel(
-                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK);
-        ClubsPostResponseNoAuthErrorModel createClubResp = ClubsPostApiClient.reqWithoutAuth(createClubReq);
+        ClubsPostResponseNoAuthErrorModel createClubResp = apiClient.addClub.reqWithoutAuth(new ClubsPostRequestModel(
+                testDataBase.bookTitle, BOOK_AUTHORS, PUBLICATION_YEAR, DESCRIPTION, TELEGRAM_CHAT_LINK));
+
         String actualError = createClubResp.detail();
 
-        assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
-        assertThat(actualError).isEqualTo(NO_AUTH_ERROR);
+        step("Assertions", () -> {
+            assertThat(registrationResp.username()).isEqualTo(testDataBase.usr);
+            assertThat(actualError).isEqualTo(NO_AUTH_ERROR);
+        });
     }
 }

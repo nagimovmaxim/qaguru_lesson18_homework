@@ -9,7 +9,7 @@ import static specs.clubs.ClubsIdGetSpec.*;
 
 public class ClubsIdGetApiClient {
     @Step("Execute successful request for receive a book club with valid identifier")
-    public static ClubsBaseModel mainReq(Integer clubId) {
+    public ClubsBaseModel mainReq(Integer clubId) {
         return given(clubsIdGetRequestSpec)
                 .when()
                 .get("/clubs/" + clubId + "/")
@@ -20,7 +20,7 @@ public class ClubsIdGetApiClient {
     }
 
     @Step("Execute successful request for receive a book club with wrong club Id")
-    public static ClubsBaseErrorModel wrongClubId(Integer clubId) {
+    public ClubsBaseErrorModel wrongClubId(Integer clubId) {
         return given(clubsIdGetRequestSpec)
                 .when()
                 .get("/clubs/" + clubId + "/")

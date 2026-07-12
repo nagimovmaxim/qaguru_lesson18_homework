@@ -10,7 +10,7 @@ import static specs.auth.AuthTokenPostSpec.*;
 
 public class AuthTokenPostApiClient {
     @Step("Execute successful request for receive authorization token")
-    public static AuthTokenPostResponseSuccessModel mainReq(AuthTokenPostRequestModel body) {
+    public AuthTokenPostResponseSuccessModel mainReq(AuthTokenPostRequestModel body) {
         return given(authTokenPostRequestSpec)
                 .body(body)
                 .when()
@@ -22,7 +22,7 @@ public class AuthTokenPostApiClient {
     }
 
     @Step("Execute successful request for receive authorization token and return refreshToken")
-    public static String receiveRefreshToken(AuthTokenPostRequestModel body) {
+    public String receiveRefreshToken(AuthTokenPostRequestModel body) {
         return given(authTokenPostRequestSpec)
                 .body(body)
                 .when()
@@ -34,7 +34,7 @@ public class AuthTokenPostApiClient {
     }
 
     @Step("Execute successful request for receive authorization token and return accessToken")
-    public static String receiveAccessToken(AuthTokenPostRequestModel body) {
+    public String receiveAccessToken(AuthTokenPostRequestModel body) {
         return given(authTokenPostRequestSpec)
                 .body(body)
                 .when()
@@ -46,7 +46,7 @@ public class AuthTokenPostApiClient {
     }
 
     @Step("Execute request for receive authorization token with wrong credentials")
-    public static AuthTokenPostResponseWrongCredModel wrongCreds(AuthTokenPostRequestModel body) {
+    public AuthTokenPostResponseWrongCredModel wrongCreds(AuthTokenPostRequestModel body) {
         return given(authTokenPostRequestSpec)
                 .body(body)
                 .when()

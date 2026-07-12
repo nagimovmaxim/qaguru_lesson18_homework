@@ -11,7 +11,7 @@ import static specs.users.UsersRegisterPostSpec.*;
 
 public class UsersRegisterPostApiClient {
     @Step("Execute successful registration request")
-    public static UsersRegisterPostResponseSuccessModel mainReq(UsersRegisterPostRequestModel body) {
+    public UsersRegisterPostResponseSuccessModel mainReq(UsersRegisterPostRequestModel body) {
         return given(usersRegisterPostRequestSpec)
                 .body(body)
                 .when()
@@ -23,7 +23,7 @@ public class UsersRegisterPostApiClient {
     }
 
     @Step("Execute registration request with wrong username")
-    public static UsersRegisterPostResponseUnameErrorModel wrongUname(UsersRegisterPostRequestModel body) {
+    public UsersRegisterPostResponseUnameErrorModel wrongUname(UsersRegisterPostRequestModel body) {
         return given(usersRegisterPostRequestSpec)
                 .body(body)
                 .when()
@@ -35,7 +35,7 @@ public class UsersRegisterPostApiClient {
     }
 
     @Step("Execute registration request with wrong password")
-    public static UsersRegisterPostResponsePwdErrorModel wrongPwd(UsersRegisterPostRequestModel body) {
+    public UsersRegisterPostResponsePwdErrorModel wrongPwd(UsersRegisterPostRequestModel body) {
         return given(usersRegisterPostRequestSpec)
                 .body(body)
                 .when()
